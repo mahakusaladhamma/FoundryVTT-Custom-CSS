@@ -62,16 +62,20 @@ jobs:
 
       - name: Package module
         run: |
-          FILES=(module.json)
+          zip -r custom-css.zip \
+            module.json \
+            custom-css.js \
+            ccss-editor.js \
+            settings.js \
+            custom-css.css \
+            templates/ \
+            languages/ \
+            fonts/ \
+            LICENSE
 
-          for DIR in scripts styles templates languages fonts; do
-            if [ -d "$DIR" ]; then
-              FILES+=("$DIR")
-            fi
+          for file in module.json custom-css.js ccss-editor.js settings.js custom-css.css; do
+            unzip -p custom-css.zip "$file" | cmp "$file" -
           done
-
-          zip -r custom-css.zip "${FILES[@]}"
-
       - name: Create GitHub release
         uses: ncipollo/release-action@v1
         with:
