@@ -1,23 +1,25 @@
-<div id="ccss-super-container"{{#if isGM}} class="ccss-split"{{/if}}>
-    {{#if isGM}}
-        <div id="ccss-world-stylesheet" class="stylesheet-container">    
-            <h2>{{localize "CCSS.stylesheet.worldStyles"}}</h2>
-            <p class="hint">{{localize "CCSS.stylesheet.worldStylesHint"}}</p>
-            <section class="stylesheet-editor" id="ccss-top">
-                <code-mirror id="worldStylesheet" class="ccssStylesheet" name="worldStylesheet" aria-label="{{localize "CCSS.stylesheet.worldStyles"}}">
-                    {{~worldStylesheet~}}
-                </code-mirror>
-            </section>
-        </div>
-        <div id="ccss-separator" role="separator" aria-orientation="horizontal" aria-valuemin="10" aria-valuemax="90" tabindex="0" aria-label="{{localize "CCSS.stylesheet.resize"}}"></div>
-    {{/if}}
-        <div id="ccss-user-stylesheet" class="stylesheet-container">
-            <h2>{{localize "CCSS.stylesheet.userStyles"}}</h2>
-            <p class="hint">{{localize "CCSS.stylesheet.userStylesHint"}}</p>
-            <section class="stylesheet-editor" id="ccss-bottom">
-                <code-mirror id="userStylesheet" class="ccssStylesheet" name="userStylesheet" aria-label="{{localize "CCSS.stylesheet.userStyles"}}">
-                    {{~userStylesheet~}}
-                </code-mirror>
-            </section>
-        </div>
+<div class="ccss-manager">
+    <aside class="ccss-file-list" aria-label="{{localize 'CCSS.stylesheet.fileList'}}">
+        <header><strong>{{localize "CCSS.stylesheet.files"}}</strong><span class="ccss-add-actions">{{#if isGM}}<button type="button" data-action="add" data-scope="world" data-tooltip="{{localize 'CCSS.stylesheet.addWorld'}}" aria-label="{{localize 'CCSS.stylesheet.addWorld'}}"><i class="fas fa-globe" inert></i><i class="fas fa-plus" inert></i></button>{{/if}}<button type="button" data-action="add" data-scope="user" data-tooltip="{{localize 'CCSS.stylesheet.addUser'}}" aria-label="{{localize 'CCSS.stylesheet.addUser'}}"><i class="fas fa-user" inert></i><i class="fas fa-plus" inert></i></button></span></header>
+        <ol>
+            {{#each files}}
+            <li class="{{#if selected}}selected{{/if}} {{#unless enabled}}ccss-disabled{{/unless}}">
+                <button type="button" class="ccss-file-select" data-file-id="{{id}}"><span class="ccss-order">{{index}}</span><span class="ccss-file-label"><span>{{name}}</span><small>{{scope}}</small></span></button>
+                {{#if canEdit}}<span class="ccss-file-actions">
+                    <button type="button" data-action="toggle" data-id="{{id}}" aria-label="{{localize 'CCSS.stylesheet.toggle'}}"><i class="fas {{#if enabled}}fa-eye{{else}}fa-eye-slash{{/if}}" inert></i></button>
+                    <button type="button" data-action="move" data-id="{{id}}" data-direction="-1" aria-label="{{localize 'CCSS.stylesheet.moveUp'}}"><i class="fas fa-chevron-up" inert></i></button>
+                    <button type="button" data-action="move" data-id="{{id}}" data-direction="1" aria-label="{{localize 'CCSS.stylesheet.moveDown'}}"><i class="fas fa-chevron-down" inert></i></button>
+                </span>{{/if}}
+            </li>
+            {{else}}<li class="ccss-empty">{{localize "CCSS.stylesheet.empty"}}</li>{{/each}}
+        </ol>
+        <p class="hint">{{localize "CCSS.stylesheet.orderHint"}}</p>
+    </aside>
+    <section class="ccss-file-editor">
+        {{#if selected}}
+        <div class="form-group ccss-file-heading"><label for="ccss-file-name">{{localize "CCSS.stylesheet.name"}}</label><div class="form-fields"><input id="ccss-file-name" type="text" value="{{selected.name}}" {{#unless canEditSelected}}disabled{{/unless}}>{{#if canEditSelected}}<button type="button" data-action="delete" class="icon" data-tooltip="{{localize 'CCSS.stylesheet.delete'}}" aria-label="{{localize 'CCSS.stylesheet.delete'}}"><i class="fas fa-trash" inert></i></button>{{/if}}</div></div>
+        <p class="hint">{{#if (eq selected.scope "world")}}{{localize "CCSS.stylesheet.worldStylesHint"}}{{else}}{{localize "CCSS.stylesheet.userStylesHint"}}{{/if}}</p>
+        <code-mirror id="ccss-file-content" aria-label="{{selected.name}}" {{#unless canEditSelected}}disabled{{/unless}}>{{~selected.css~}}</code-mirror>
+        {{else}}<div class="ccss-empty-editor"><i class="fas fa-file-code"></i><p>{{localize "CCSS.stylesheet.selectOrCreate"}}</p></div>{{/if}}
+    </section>
 </div>

@@ -2,7 +2,7 @@
     "id": "custom-css",
     "title": "Custom CSS",
     "description": "Add custom CSS to your world",
-    "version": "2.4.5",
+    "version": "2.4.4",
     "compatibility": {
         "minimum": 13,
         "verified": 14
@@ -26,11 +26,11 @@
 		}
 	],
     "esmodules": [
-        "scripts/custom-css.js"
+        "./custom-css.js"
     ],
     "socket": true,
     "styles": [
-        "styles/custom-css.css"
+        "./custom-css.css"
     ],
     "languages": [
         {
@@ -39,7 +39,7 @@
             "path": "languages/en.json"
         },
 	{
-            "lang": "pt-BR",
+            "lang": "pt",
             "name": "Português (Brasil)",
             "path": "languages/pt-BR.json"
         },
